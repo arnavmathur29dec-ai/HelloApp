@@ -3,24 +3,20 @@ public class HelloApp {
 
         String message;
 
-        // If no arguments given
         if (args.length == 0) {
             message = "Hello, World!";
         } else {
 
             StringBuilder names = new StringBuilder();
-            boolean first = true;
 
-            // Enhanced for loop
             for (String name : args) {
-                if (!first) {
-                    names.append(", ");
-                }
-                names.append(name);
-                first = false;
+                names.append(name).append(", ");
             }
 
-            message = "Hello, " + names + "!";
+            // Remove last comma and space
+            String result = names.substring(0, names.length() - 2);
+
+            message = "Hello, " + result + "!";
         }
 
         System.out.println(message);
