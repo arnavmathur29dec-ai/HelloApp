@@ -3,22 +3,24 @@ public class HelloApp {
 
         String message;
 
-        // Check if names are given
-        if (args.length > 0) {
+        // If no arguments given
+        if (args.length == 0) {
+            message = "Hello, World!";
+        } else {
+
             StringBuilder names = new StringBuilder();
+            boolean first = true;
 
-            for (int i = 0; i < args.length; i++) {
-                names.append(args[i]);
-
-                // Add comma between names
-                if (i < args.length - 1) {
+            // Enhanced for loop
+            for (String name : args) {
+                if (!first) {
                     names.append(", ");
                 }
+                names.append(name);
+                first = false;
             }
 
             message = "Hello, " + names + "!";
-        } else {
-            message = "Hello, World!";
         }
 
         System.out.println(message);
