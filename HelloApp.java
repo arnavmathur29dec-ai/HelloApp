@@ -6,17 +6,7 @@ public class HelloApp {
         if (args.length == 0) {
             message = "Hello, World!";
         } else {
-
-            StringBuilder names = new StringBuilder();
-
-            for (String name : args) {
-                names.append(name).append(", ");
-            }
-
-            // Remove last comma and space
-            String result = names.substring(0, names.length() - 2);
-
-            message = "Hello, " + result + "!";
+            message = "Hello, " + String.join(", ", args) + "!";
         }
 
         System.out.println(message);
