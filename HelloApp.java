@@ -1,14 +1,26 @@
 public class HelloApp {
     public static void main(String[] args) {
 
-        String name = "World"; // default value
+        String message;
 
-        // Check if argument is provided
+        // Check if names are given
         if (args.length > 0) {
-            name = args[0];
+            StringBuilder names = new StringBuilder();
+
+            for (int i = 0; i < args.length; i++) {
+                names.append(args[i]);
+
+                // Add comma between names
+                if (i < args.length - 1) {
+                    names.append(", ");
+                }
+            }
+
+            message = "Hello, " + names + "!";
+        } else {
+            message = "Hello, World!";
         }
 
-        // Print greeting
-        System.out.println("Hello, " + name + "!");
+        System.out.println(message);
     }
 }
